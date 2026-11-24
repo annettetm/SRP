@@ -1,11 +1,12 @@
 #!/bin/bash
-#SBATCH --job-name=proxyrca_beauty1_text
-#SBATCH --output=logs/beauty1_text%j.log
-#SBATCH --error=logs/beauty1_text%j.err
+#SBATCH --job-name=TEXT_beauty
+#SBATCH --output=logs/TEXT_beauty%j.log
+#SBATCH --error=logs/TEXT_beauty%j.err
 #SBATCH --mail-user=lakshmisureshbabu095@gmail.com
 #SBATCH --mail-type=ALL
 #SBATCH --partition=STUD
 #SBATCH --gres=gpu:1
+#SBATCH --nodelist=gpu-211
 
 #source activate proxyrca
 #srun python entry.py beauty1/proxyrca

@@ -1,11 +1,12 @@
 #!/bin/bash
-#SBATCH --job-name=proxyrca_micro
-#SBATCH --output=logs/proxyrca_id%j.log
-#SBATCH --error=logs/proxyrca%j.err
+#SBATCH --job-name=ID_MICRO
+#SBATCH --output=logs/ID_MICRO%j.log
+#SBATCH --error=logs/ID_MICRO%j.err
 #SBATCH --mail-user=lakshmisureshbabu095@gmail.com
 #SBATCH --mail-type=ALL
 #SBATCH --partition=STUD
 #SBATCH --gres=gpu:1
+#SBATCH --nodelist=stud-000
 
 #source activate proxyrca
 #srun python entry.py beauty1/proxyrca

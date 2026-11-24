@@ -20,12 +20,13 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('base_run', type=str, help="e.g. micro_id/proxyrca, micro_image/proxyrca")
     parser.add_argument('--n_trials', type=int, default=20)
-    parser.add_argument('--trial_timeout', type=int, default=3600,
+    parser.add_argument('--epochs', type=int, default=50, help="training epochs per trial")
+    parser.add_argument('--trial_timeout', type=int, default= 4 *3600,
                          help="max seconds per trial before it's cancelled (default: 1 hour)")
     return parser.parse_args()
 
 
-def build_config(trial, base_run_name, tune_run_name):
+def build_config(trial, base_run_name, tune_run_name, epochs):
     config = dict(default_config)
 
     partial_names = base_run_name.split('/')
@@ -34,7 +35,7 @@ def build_config(trial, base_run_name, tune_run_name):
         if os.path.isfile(p):
             with open(p) as fp:
                 update_dict_diff(config, json.load(fp))
-
+    config['train']['epoch'] = epochs
     # optimizer
     config['train']['optimizer']['lr'] = trial.suggest_float('lr', 1e-6, 1e-3, log=True)
     config['train']['optimizer']['weight_decay'] = trial.suggest_categorical(
@@ -72,7 +73,7 @@ if __name__ == '__main__':
     tune_run_name = f"{base_run_name}_tuning"
 
     def objective(trial):
-        config = build_config(trial, base_run_name, tune_run_name)
+        config = build_config(trial, base_run_name, tune_run_name, args.epochs)
         solver_class = globals()[config['solver']]
         solver = solver_class(config)
 
@@ -97,4 +98,4 @@ if __name__ == '__main__':
     out_dir = os.path.join(ROOT, RUNS, tune_run_name)
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, 'best_params.json'), 'w') as fp:
-        json.dump({'base_run': base_run_name, 'best_params': study.best_params, 'best_value': study.best_value}, fp, indent=4)
+        json.dump({'base_run': base_run_name, 'epochs': args.epochs, 'best_params': study.best_params, 'best_value': study.best_value}, fp, indent=4)

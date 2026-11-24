@@ -1,11 +1,12 @@
 #!/bin/bash
-#SBATCH --job-name=micro_id
-#SBATCH --output=logs/micro_id%j.log
-#SBATCH --error=logs/micro_id%j.err
+#SBATCH --job-name=THREEWAY_GATED
+#SBATCH --output=logs/THREEWAY_GATED%j.log
+#SBATCH --error=logs/THREEWAY_GATED%j.err
 #SBATCH --mail-user=lakshmisureshbabu095@gmail.com
 #SBATCH --mail-type=ALL
 #SBATCH --partition=STUD
 #SBATCH --gres=gpu:1
+#SBATCH --nodelist=stud-000
 
 #source activate proxyrca
 #srun python entry.py beauty1/proxyrca
@@ -14,5 +15,5 @@ echo "This is a test echo"
 cd /home/mathew/SRP/ProxyRCAmicro                    # navigate to the directory if necessary
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate proxyrca
-srun python entry.py  micro_id/proxyrca  #  python jobs require the srun command to work
+srun python entry.py gated_threeway/proxyrca   #  python jobs require the srun command to work
 echo "The batch script ends."

@@ -19,6 +19,7 @@ __all__ = (
     'LWPContrastiveTrainDataset',
     'EvalDataset',
     'ItemDataset',
+    'FMRLRecTrainDataset',
 )
 
 
@@ -370,6 +371,54 @@ class LWPContrastiveTrainDataset(Dataset):
             'extract_icontexts': Tensor(np.array(extract_icontexts)),
             'label': 0,
         }
+
+#FMLR
+class FMRLRecTrainDataset(Dataset):
+
+    data_root = 'data'
+
+    def __init__(self, name: str, sequence_len: int):
+        self.name = name
+        self.sequence_len = sequence_len
+
+        with open(
+            os.path.join(self.data_root, name, 'uindex2urows_train.pkl'), 'rb'
+        ) as fp:
+            self.uindex2urows_train = pickle.load(fp)
+
+        self.sequences = {}
+
+        for uindex, urows in self.uindex2urows_train.items():
+            # The rows are already in chronological order.
+            sequence = [int(iindex) for iindex, _, _ in urows]
+
+            # At least two interactions are required for next-item training.
+            if len(sequence) >= 2:
+                self.sequences[uindex] = sequence
+
+        self.uindices = sorted(self.sequences.keys())
+
+    def __len__(self):
+        return len(self.uindices)
+
+    def __getitem__(self, index):
+        uindex = self.uindices[index]
+        sequence = self.sequences[uindex]
+
+        # Input and next-item labels are shifted by one position.
+        input_tokens = sequence[:-1][-self.sequence_len:]
+        labels = sequence[1:][-self.sequence_len:]
+
+        # Left padding, matching the official fMRLRec dataloader.
+        padding_len = self.sequence_len - len(input_tokens)
+
+        input_tokens = [0] * padding_len + input_tokens
+        labels = [0] * padding_len + labels
+
+        return (
+            LongTensor(input_tokens),
+            LongTensor(labels),
+        )
 
 
 class EvalDataset(Dataset):

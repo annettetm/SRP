@@ -71,7 +71,11 @@ def calc_batch_rec_metrics_per_k(rankers: LongTensor,
         positions = torch_arange(1, k + 1).to(device).float()
         weights = 1 / (positions + 1).log2()
         dcg = (hit_per_rank * weights).sum(1)
-        idcg = Tensor([weights[:min(n, k)].sum() for n in answer_count]).to(device)
+        cumulative_weights = weights.cumsum(0)
+        ideal_lengths = answer_count.clamp(max=k)
+        indices = (ideal_lengths - 1).clamp(min=0)
+        idcg = cumulative_weights.index_select(0, indices)
+        idcg = idcg * (ideal_lengths > 0).float()
         ndcgs = (dcg / idcg)
         ndcgs[idcg == 0] = 0.0
         ndcgs_list = list(ndcgs.detach().cpu().numpy())

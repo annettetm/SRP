@@ -1,10 +1,8 @@
 import argparse
 import pickle
-import shutil
 
 from datetime import datetime as dt
 from pathlib import Path
-from random import Random
 
 import numpy as np
 import pandas as pd
@@ -16,10 +14,10 @@ MIN_ITEM_COUNT_PER_USER = 5
 MIN_USER_COUNT_PER_ITEM = 5
 ICONTEXT_COLUMNS = ["year", "month", "day", "dayofweek", "dayofyear", "week"]
 
-BASE = Path("/home/mathew/SRP/ProxyRCA1")
-PROCESSED = BASE / "processed/beauty1"
-EMB = BASE / "embeddings/beauty1"
-DATA_DIR = BASE / "data/beauty1_fusion"  # Change this to the desired output
+BASE = Path("/home/mathew/SRP/ProxyRCAmicro")
+PROCESSED = BASE / "processed/micro"
+EMB = BASE / "embeddings/micro"
+DATA_DIR = BASE / "data/micro_fusion"  # Change this to the desired output
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -63,25 +61,25 @@ def load_or_build_iid2ifeature():
             return pickle.load(f)
 
     item_df = pd.read_csv(PROCESSED / "item_df.csv")
-    item_df["parent_asin"] = item_df["parent_asin"].astype(str).str.strip()
+    item_df["item_id"] = item_df["item_id"].astype(str).str.strip()
 
-    img_asins = np.load(EMB / "image_asins.npy", allow_pickle=True)
-    txt_asins = np.load(EMB / "text_asins.npy", allow_pickle=True)
+    img_ids = np.load(EMB / "image_ids.npy", allow_pickle=True)
+    txt_ids = np.load(EMB / "text_ids.npy", allow_pickle=True)
     img_emb = np.load(EMB / "image_embeddings.npy")
     txt_emb = np.load(EMB / "text_embeddings.npy")
 
-    img_map = {str(a).strip(): img_emb[i] for i, a in enumerate(img_asins)}
-    txt_map = {str(a).strip(): txt_emb[i] for i, a in enumerate(txt_asins)}
+    img_map = {str(a).strip(): img_emb[i] for i, a in enumerate(img_ids)}
+    txt_map = {str(a).strip(): txt_emb[i] for i, a in enumerate(txt_ids)}
 
     dim = img_emb.shape[1] + txt_emb.shape[1]
     iid2ifeature = {}
-    for iid, asin in enumerate(item_df["parent_asin"].tolist(), start=1):
-        if asin in img_map and asin in txt_map:
-            feat = np.concatenate([img_map[asin], txt_map[asin]]).astype(np.float32)
-        elif asin in img_map:
-            feat = img_map[asin].astype(np.float32)
-        elif asin in txt_map:
-            feat = txt_map[asin].astype(np.float32)
+    for iid, item_id in enumerate(item_df["item_id"].tolist(), start=1):
+        if item_id in img_map and item_id in txt_map:
+            feat = np.concatenate([img_map[item_id], txt_map[item_id]]).astype(np.float32)
+        elif item_id in img_map:
+            feat = img_map[item_id].astype(np.float32)
+        elif item_id in txt_map:
+            feat = txt_map[item_id].astype(np.float32)
         else:
             feat = np.zeros(dim, dtype=np.float32)
         iid2ifeature[iid] = tuple(feat.tolist())
@@ -92,22 +90,21 @@ def load_or_build_iid2ifeature():
     return iid2ifeature
 
 
-
 def build_and_export_image_text_features():
     data_dir = DATA_DIR
     # load raw embeddings
-    img_asins = np.load(EMB / 'image_asins.npy', allow_pickle=True)
-    txt_asins = np.load(EMB / 'text_asins.npy', allow_pickle=True)
+    img_ids = np.load(EMB / 'image_ids.npy', allow_pickle=True)
+    txt_ids = np.load(EMB / 'text_ids.npy', allow_pickle=True)
     img_emb = np.load(EMB / 'image_embeddings.npy', allow_pickle=True)
     txt_emb = np.load(EMB / 'text_embeddings.npy', allow_pickle=True)
 
-    # normalize asin keys to str
-    img_map = {str(a).strip(): img_emb[i].astype(np.float32) for i, a in enumerate(img_asins)}
-    txt_map = {str(a).strip(): txt_emb[i].astype(np.float32) for i, a in enumerate(txt_asins)}
+    # normalize item id keys to str
+    img_map = {str(a).strip(): img_emb[i].astype(np.float32) for i, a in enumerate(img_ids)}
+    txt_map = {str(a).strip(): txt_emb[i].astype(np.float32) for i, a in enumerate(txt_ids)}
 
-    # load item list (processed/item_df.csv) and parent_asin column
+    # load item list (processed/item_df.csv) and item_id column
     item_df = pd.read_csv(PROCESSED / 'item_df.csv')
-    parent_asins = item_df['parent_asin'].astype(str).str.strip().tolist()
+    item_ids = item_df['item_id'].astype(str).str.strip().tolist()
 
     # build iid->image/text dicts (iid starts at 1)
     iid2image = {}
@@ -117,35 +114,17 @@ def build_and_export_image_text_features():
     img_zero = np.zeros(img_dim, dtype=np.float32)
     txt_zero = np.zeros(txt_dim, dtype=np.float32)
 
-    for iid, asin in enumerate(parent_asins, start=1):
-        iid2image[iid] = tuple(img_map.get(asin, img_zero).tolist())
-        iid2text[iid] = tuple(txt_map.get(asin, txt_zero).tolist())
+    for iid, item_id in enumerate(item_ids, start=1):
+        iid2image[iid] = tuple(img_map.get(item_id, img_zero).tolist())
+        iid2text[iid] = tuple(txt_map.get(item_id, txt_zero).tolist())
 
-    # save per-iid pickles in Amazon_beauty proxyrca_data
+    # save per-iid pickles
     with open(data_dir / 'iid2imagefeature.pkl', 'wb') as fp:
         pickle.dump(iid2image, fp)
     with open(data_dir / 'iid2textfeature.pkl', 'wb') as fp:
         pickle.dump(iid2text, fp)
 
-    # For backward-compatibility with existing preprocess that expects 'ifeatures.pkl' as image features:
-    #with open(data_dir / 'ifeatures.pkl', 'wb') as fp:
-     #   pickle.dump(imagefeatures, fp)
-
     return iid2image, iid2text
-
-    # Copy results into the ProxyRCA1 repo data folder (dname)
-   # repo_dir = Path(repo_data_root) / dname
-    #repo_dir.mkdir(parents=True, exist_ok=True)
-
-    #shutil.copyfile(data_dir / 'iid2imagefeature.pkl', repo_dir / 'iid2imagefeature.pkl')
-    #shutil.copyfile(data_dir / 'iid2textfeature.pkl', repo_dir / 'iid2textfeature.pkl')
-    #shutil.copyfile(data_dir / 'imagefeatures.pkl', repo_dir / 'ifeatures.pkl')      # image-only -> ifeatures.pkl
-    #shutil.copyfile(data_dir / 'textfeatures.pkl', repo_dir / 'textfeatures.pkl')
-
-    #print(f"Exported image/text features to {repo_dir}")
-
-
-
 
 
 def do_general_preprocessing(args, df_rows):
@@ -171,8 +150,12 @@ def do_general_preprocessing(args, df_rows):
     print_timedelta(dt.now() - check)
 
     check = dt.now()
-    ss_iids = df_rows.groupby("iid").size().sort_values(ascending=False)
-    iid2iindex = {iid: index for index, iid in enumerate(list(ss_iids.index), start=1)}
+    item_df = pd.read_csv(PROCESSED / "item_df.csv")
+    catalog_iids = (item_df["item_idx"].astype(int) + 1).tolist()
+    iid2iindex = {
+        iid: index
+        for index, iid in enumerate(catalog_iids, start=1)
+    }
     df_rows["iindex"] = df_rows["iid"].map(iid2iindex)
     df_rows = df_rows.drop(columns=["iid"])
     with open(data_dir / "iid2iindex.pkl", "wb") as fp:
@@ -214,34 +197,11 @@ def do_general_preprocessing(args, df_rows):
     return df_rows
 
 
-def do_general_random_negative_sampling(args, df_rows):
-    data_dir = DATA_DIR
-    with open(data_dir / "uid2uindex.pkl", "rb") as fp:
-        uid2uindex = pickle.load(fp)
-    with open(data_dir / "iid2iindex.pkl", "rb") as fp:
-        iid2iindex = pickle.load(fp)
-
-    num_users = len(uid2uindex)
-    num_items = len(iid2iindex)
-    ns = {}
-
-    for uindex in tqdm(range(1, num_users + 1), desc="* sampling"):
-        seen = set(df_rows[df_rows["uindex"] == uindex]["iindex"])
-        ns[uindex] = [
-            iindex
-            for iindex in range(1, num_items + 1)
-            if iindex not in seen
-        ]
-
-    with open(data_dir / "ns_random.pkl", "wb") as fp:
-        pickle.dump(ns, fp)
-
-
 def do_create_ifeature_matrix():
     data_dir = DATA_DIR
     with open(data_dir / "iid2iindex.pkl", "rb") as fp:
         iid2iindex = pickle.load(fp)
-    with open(data_dir / "iid2ifeature.pkl", "rb") as fp: #change
+    with open(data_dir / "iid2ifeature.pkl", "rb") as fp:
         iid2ifeature = pickle.load(fp)
 
     iindex2iid = {iindex: iid for iid, iindex in iid2iindex.items()}
@@ -269,7 +229,7 @@ def main():
     rename_map = {}
     for c in df.columns:
         cl = c.lower()
-        if cl == "user_id":
+        if cl == "user":
             rename_map[c] = "uid"
         elif cl == "item_idx":
             rename_map[c] = "iid"
@@ -283,13 +243,15 @@ def main():
 
     df = df[["uid", "iid", "stamp"]].copy()
     df["uid"] = df["uid"].astype(str).str.strip()
-    df["iid"] = df["iid"].astype(int)+1
+    df["iid"] = df["iid"].astype(int) + 1
 
-    df = df.sort_values("stamp", ascending=True).reset_index(drop=True)
+    df = df.reset_index(drop=True)
+    sort_idx = np.argsort(df["stamp"].to_numpy(), kind="stable")
+    df = df.iloc[sort_idx].reset_index(drop=True)
+
     df = append_icontext(df)
 
     df_rows = do_general_preprocessing(args, df)
-    do_general_random_negative_sampling(args, df_rows)
     do_create_ifeature_matrix()
 
     print("done")
@@ -297,3 +259,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

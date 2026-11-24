@@ -21,6 +21,11 @@ os.chdir(PROJECT_ROOT)
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from datasets import EvalDataset
+from late_fusion.gating import (
+    ThreeWayScoreGate,
+    apply_three_way_score_gate,
+    fit_three_way_score_gate,
+)
 from models import Carca
 from solvers.carca import _load_feature_matrix
 from tools.metrics import METRIC_NAMES, calc_batch_rec_metrics_per_k
@@ -426,6 +431,41 @@ def search_weights(valid_scores, valid_labels):
     return best
 
 
+def search_gated_fusion(valid_scores, valid_labels, device):
+    best = None
+
+    for normalization in NORMALIZATIONS:
+        normalized = {
+            mode: normalize_scores(valid_scores[mode], normalization)
+            for mode in MODES
+        }
+        gate = fit_three_way_score_gate(
+            normalized,
+            valid_labels,
+            device,
+        )
+        fused, mean_weights = apply_three_way_score_gate(
+            gate,
+            normalized,
+        )
+        metrics = calculate_metrics(fused, valid_labels, [10])
+        key = (metrics["NDCG@10"], metrics["Recall@10"])
+
+        if best is None or key > best["key"]:
+            best = {
+                "key": key,
+                "normalization": normalization,
+                "gate_state": {
+                    name: value.detach().cpu().clone()
+                    for name, value in gate.state_dict().items()
+                },
+                "metrics": metrics,
+                "mean_weights": mean_weights,
+            }
+
+    return best
+
+
 def load_reference_metrics(mode):
     with REFERENCE_RESULTS[mode].open("r") as file:
         return json.load(file)
@@ -526,7 +566,7 @@ def main():
             f"NDCG@10={metrics['NDCG@10']:.6f}"
         )
 
-    # Select normalization and weights using validation only.
+    # Select normalization and static weights using validation only.
     best = search_weights(
         valid_scores,
         valid_metadata["labels"],
@@ -539,6 +579,20 @@ def main():
         f"normalization={locked_normalization}, "
         f"weights(id,image,text)={locked_weights}, "
         f"NDCG@10={best['metrics']['NDCG@10']:.6f}"
+    )
+
+    # Fit the candidate-wise three-way gate using validation predictions only.
+    gated_best = search_gated_fusion(
+        valid_scores,
+        valid_metadata["labels"],
+        device,
+    )
+    print(
+        "GATED FUSION LOCKED FROM VALIDATION: "
+        f"normalization={gated_best['normalization']}, "
+        f"mean_weights(id,image,text)="
+        f"{tuple(float(value) for value in gated_best['mean_weights'])}, "
+        f"NDCG@10={gated_best['metrics']['NDCG@10']:.6f}"
     )
 
     del valid_scores
@@ -639,7 +693,26 @@ def main():
         KS_TEST,
     )
 
-    result = {
+    gated_normalized_test_scores = {
+        mode: normalize_scores(
+            test_scores[mode],
+            gated_best["normalization"],
+        )
+        for mode in MODES
+    }
+    gated_model = ThreeWayScoreGate().to(device)
+    gated_model.load_state_dict(gated_best["gate_state"])
+    gated_test_scores, gated_test_mean_weights = apply_three_way_score_gate(
+        gated_model,
+        gated_normalized_test_scores,
+    )
+    gated_test_metrics = calculate_metrics(
+        gated_test_scores,
+        test_metadata["labels"],
+        KS_TEST,
+    )
+
+    static_result = {
         "run_id": run_id,
         "project_root": str(PROJECT_ROOT),
         "selection_rule": "maximize validation NDCG@10",
@@ -656,22 +729,57 @@ def main():
         "score_files": score_files,
     }
 
-    result_path = (
+    gated_result = {
+        "run_id": run_id,
+        "project_root": str(PROJECT_ROOT),
+        "gate": "candidate-wise three-way softmax over modality scores",
+        "selection_rule": "maximize validation NDCG@10",
+        "normalization": gated_best["normalization"],
+        "validation_metrics": gated_best["metrics"],
+        "validation_mean_weights": {
+            mode: float(weight)
+            for mode, weight in zip(MODES, gated_best["mean_weights"])
+        },
+        "test_mean_weights": {
+            mode: float(weight)
+            for mode, weight in zip(MODES, gated_test_mean_weights)
+        },
+        "test_metrics": gated_test_metrics,
+        "projection_weight": gated_best["gate_state"][
+            "three_way_gate_proj.weight"
+        ].tolist(),
+        "projection_bias": gated_best["gate_state"][
+            "three_way_gate_proj.bias"
+        ].tolist(),
+    }
+
+    static_result_path = (
         RESULTS_DIR / f"beauty_late_fusion_results_{run_id}.json"
     )
-    temporary_path = result_path.with_suffix(".json.tmp")
-
-    with temporary_path.open("x") as file:
-        json.dump(result, file, indent=2)
-
-    temporary_path.replace(result_path)
+    gated_result_path = (
+        RESULTS_DIR / f"beauty_gated_late_fusion_results_{run_id}.json"
+    )
+    for result_path, result_data in (
+        (static_result_path, static_result),
+        (gated_result_path, gated_result),
+    ):
+        temporary_path = result_path.with_suffix(".json.tmp")
+        with temporary_path.open("x") as file:
+            json.dump(result_data, file, indent=2)
+        temporary_path.replace(result_path)
 
     print(
         "BEAUTY LATE FUSION TEST: "
         f"Recall@10={fused_test_metrics['Recall@10']:.6f}, "
         f"NDCG@10={fused_test_metrics['NDCG@10']:.6f}"
     )
-    print(f"Result file: {result_path}")
+    print(
+        "BEAUTY GATED LATE FUSION TEST: "
+        f"Recall@10={gated_test_metrics['Recall@10']:.6f}, "
+        f"NDCG@10={gated_test_metrics['NDCG@10']:.6f}"
+    )
+    print(f"Static result file: {static_result_path}")
+    print(f"Gated result file: {gated_result_path}")
     print("SUCCESS: late-fusion evaluation completed.")
 
 

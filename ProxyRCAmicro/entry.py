@@ -44,16 +44,16 @@ default_config = {
 
     },
     'train': {
-        'epoch': 50,
-        'every': 5,
-        'patience': 3,
+        'epoch': 150,
+        'every': 10,
+        'patience': 80,
         'batch_size': 128,
         'optimizer': {
             'algorithm': 'adamw',
             'lr': 1e-4,
             'beta1': 0.9,
             'beta2': 0.999,
-            'weight_decay': 0.1,
+            'weight_decay': 0.01,
             'amsgrad': False,
         },
     },

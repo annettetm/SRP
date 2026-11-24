@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --job-name=beauty_late_fusion
-#SBATCH --output=late_fusion/results/beauty_late_fusion_%j.out
-#SBATCH --error=late_fusion/results/beauty_late_fusion_%j.err
+#SBATCH --job-name=LATE_BEAUTY
+#SBATCH --output=late_fusion/results/LATE_BEAUTY%j.out
+#SBATCH --error=late_fusion/results/LATE_BEAUTY%j.err
 #SBATCH --partition=STUD
-#SBATCH --time=02:00:00
 #SBATCH --gres=gpu:1
+#SBATCH --nodelist=stud-000
 
 set -euo pipefail
 

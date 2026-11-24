@@ -6,3 +6,8 @@ from .sasrecpp import *  # noqa: F401,F403
 from .proxysasrecpp import *  # noqa: F401,F403
 from .bprpp import *  # noqa: F401,F403
 from .proxybprpp import *  # noqa: F401,F403
+from .carca_gated import *  # noqa: F401,F403
+from .missrec import *  # noqa: F401,F403
+from .missrec import *  # noqa: F401,F403
+from .sasrecpp_gated import *  # noqa: F401,F403
+from .fmrlrec import *  # noqa: F401,F403

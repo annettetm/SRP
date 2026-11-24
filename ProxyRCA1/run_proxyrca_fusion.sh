@@ -1,7 +1,7 @@
 #!/bin/bash
-#SBATCH --job-name=beauty1_fusion
-#SBATCH --output=logs/beauty1_fusion%j.log
-#SBATCH --error=logs/beauty1_fusion%j.err
+#SBATCH --job-name=FUSION_BEAUTY
+#SBATCH --output=logs/FUSION_BEAUTY%j.log
+#SBATCH --error=logs/FUSION_BEAUTY%j.err
 #SBATCH --mail-user=lakshmisureshbabu095@gmail.com
 #SBATCH --mail-type=ALL
 #SBATCH --partition=STUD
