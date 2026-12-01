@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/mathew/SRP/ProxyRCAmicro/late_fusion/evaluate_micro_late_fusion.py", line 621, in <module>
+    main()
+  File "/home/mathew/SRP/ProxyRCAmicro/late_fusion/evaluate_micro_late_fusion.py", line 547, in main
+    reference, largest_difference = validate_baseline(
+  File "/home/mathew/SRP/ProxyRCAmicro/late_fusion/evaluate_micro_late_fusion.py", line 419, in validate_baseline
+    raise RuntimeError(
+RuntimeError: image: baseline reproduction failed; largest difference=0.62735000
+srun: error: stud-000: task 0: Exited with exit code 1

@@ -1,0 +1,10 @@
+Python syntax valid
+Project: /home/mathew/SRP/ProxyRCAmicro
+Device: cuda
+Run ID: 403436
+valid/id: Recall@10=0.500140, NDCG@10=0.293954
+valid/image: Recall@10=0.754760, NDCG@10=0.539930
+valid/text: Recall@10=0.528130, NDCG@10=0.340114
+LOCKED FROM VALIDATION: normalization=zscore, weights(id,image,text)=(0.05, 0.94, 0.01), NDCG@10=0.540849
+GATED FUSION LOCKED FROM VALIDATION: normalization=raw, mean_weights(id,image,text)=(0.24084831774234772, 0.5029284358024597, 0.24668079614639282), NDCG@10=0.542258
+GATED2 FUSION LOCKED FROM VALIDATION: normalization=raw, mean_weights(id,image,text)=(0.2074871063232422, 0.40935805439949036, 0.40935805439949036), NDCG@10=0.515073

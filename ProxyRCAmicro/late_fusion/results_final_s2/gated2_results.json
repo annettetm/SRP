@@ -1,0 +1,45 @@
+{
+  "run_id": "410233_final_s2",
+  "project_root": "/home/mathew/SRP/ProxyRCAmicro",
+  "gate": "candidate-wise sigmoid between ID and mean image/text scores",
+  "selection_rule": "maximize validation NDCG@10",
+  "normalization": "raw",
+  "validation_metrics": {
+    "Recall@10": 0.44755,
+    "NDCG@10": 0.2936102418968081
+  },
+  "validation_mean_weights": {
+    "id": 0.3361565465784216,
+    "image": 0.33188875437062937,
+    "text": 0.33188875437062937
+  },
+  "test_mean_weights": {
+    "id": 0.3326378825758455,
+    "image": 0.3336810579409951,
+    "text": 0.3336810579409951
+  },
+  "test_metrics": {
+    "Recall@1": 0.02491,
+    "NDCG@1": 0.02491,
+    "Recall@5": 0.07723,
+    "NDCG@5": 0.051445829571859024,
+    "Recall@10": 0.11468,
+    "NDCG@10": 0.06348661431300849,
+    "Recall@20": 0.16301,
+    "NDCG@20": 0.07563886243823809,
+    "Recall@50": 0.24427,
+    "NDCG@50": 0.09172624035215662,
+    "Recall@100": 0.31972,
+    "NDCG@100": 0.10394059693886848
+  },
+  "projection_weight": [
+    [
+      -0.18695925176143646,
+      -0.027672188356518745,
+      -0.20605799555778503
+    ]
+  ],
+  "projection_bias": [
+    -0.3908427357673645
+  ]
+}

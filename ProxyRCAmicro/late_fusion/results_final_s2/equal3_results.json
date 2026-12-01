@@ -1,0 +1,29 @@
+{
+  "run_id": "410233_final_s2",
+  "selection_rule": "fixed equal weights; normalization chosen by validation NDCG@10",
+  "normalization": "zscore",
+  "weights": {
+    "id": 0.3333333333333333,
+    "image": 0.3333333333333333,
+    "text": 0.3333333333333333
+  },
+  "validation_metrics": {
+    "Recall@10": 0.42767,
+    "NDCG@10": 0.27859774240463975
+  },
+  "test_metrics": {
+    "Recall@1": 0.02238,
+    "NDCG@1": 0.02238,
+    "Recall@5": 0.07017,
+    "NDCG@5": 0.04665398606318657,
+    "Recall@10": 0.10393,
+    "NDCG@10": 0.05753090446835907,
+    "Recall@20": 0.14569,
+    "NDCG@20": 0.06802804683566442,
+    "Recall@50": 0.22334,
+    "NDCG@50": 0.08337355949933194,
+    "Recall@100": 0.29512,
+    "NDCG@100": 0.09498693538331794
+  },
+  "num_test_users": 100000
+}

@@ -6,11 +6,11 @@
 #SBATCH --mail-type=ALL
 #SBATCH --partition=STUD
 #SBATCH --gres=gpu:1
-#SBATCH --nodelist=stud-000
+#SBATCH --nodelist=gpu-212
 
 echo "Starting GRAPH run"
 cd /home/mathew/SRP/ProxyRCA1
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate proxyrca
-srun python gate_weight_analysis.py runs/gated_ID runs/gated_threeway late_fusion/results/gated2_results.json late_fusion/results/gated3_results.json #  python jobs require the srun command to work
+srun python plot_results.py #  python jobs require the srun command to work
 echo "The batch script ends."

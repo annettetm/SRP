@@ -430,7 +430,9 @@ class EvalDataset(Dataset):
                  target: str,  # 'valid', 'test'
                  sequence_len: int,
                  valid_num_negatives: int = 100,
-                 random_seed: Optional[int] = None
+                 random_seed: Optional[int] = None,
+                 valid_full_ranking: bool = False,
+                 valid_max_users: Optional[int] = None,
                  ):
 
         # params
@@ -439,6 +441,8 @@ class EvalDataset(Dataset):
         self.sequence_len = sequence_len
         self.valid_num_negatives = valid_num_negatives
         self.random_seed = random_seed
+        self.valid_full_ranking = valid_full_ranking
+        self.valid_max_users = valid_max_users
 
         # rng
         if random_seed is None:
@@ -486,6 +490,10 @@ class EvalDataset(Dataset):
                 if uindex not in self.uindex2urows_train and uindex not in self.uindex2urows_valid:
                     continue
                 self.uindices.append(uindex)
+        if target == 'valid' and self.valid_max_users and len(self.uindices) > self.valid_max_users:
+            # fixed subsample so every epoch / every trial is scored on the same users
+            self.uindices = sorted(self.uindices)
+            self.uindices = random.Random(12345).sample(self.uindices, self.valid_max_users)
         self.iindexset_known = set()
         self.uindex2iindexset = {}
         for uindex, urows in self.uindex2urows_train.items():
@@ -560,17 +568,29 @@ class EvalDataset(Dataset):
 
         # sample negatives
         if self.target == 'valid':
-            negative_tokens = set()
             iindexset_user = self.uindex2iindexset[uindex]
-            num_iindices_known = len(self.iindices_known)
-            while len(negative_tokens) < self.valid_num_negatives:
-                while True:
-                    sampled_index = self.rng.randrange(0, num_iindices_known)
-                    negative_iindex = self.iindices_known[sampled_index]
-                    if negative_iindex not in iindexset_user and negative_iindex not in negative_tokens:
-                        break
-                negative_tokens.add(negative_iindex)
-            negative_tokens = list(negative_tokens)
+            if self.valid_full_ranking:
+                # same candidate set as the test protocol: every item the user has not seen
+                negative_tokens = [
+                    iindex for iindex in range(1, self.num_items + 1)
+                    if iindex not in iindexset_user
+                ]
+            else:
+                # per-user RNG -> the *same* negatives every epoch (old code re-drew them each call)
+                if self.random_seed is None:
+                    rng = self.rng
+                else:
+                    rng = random.Random(self.random_seed * 1000003 + int(uindex))
+                negative_tokens = set()
+                num_iindices_known = len(self.iindices_known)
+                while len(negative_tokens) < self.valid_num_negatives:
+                    while True:
+                        sampled_index = rng.randrange(0, num_iindices_known)
+                        negative_iindex = self.iindices_known[sampled_index]
+                        if negative_iindex not in iindexset_user and negative_iindex not in negative_tokens:
+                            break
+                    negative_tokens.add(negative_iindex)
+                negative_tokens = list(negative_tokens)
         elif self.target == 'test':
             seen_iindices = self.uindex2iindexset_all[uindex]
             negative_tokens = [

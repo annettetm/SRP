@@ -1,0 +1,12 @@
+J=$(sbatch --parsable slurm/tune_beauty_id.sh)
+sbatch --dependency=afterok:$J slurm/final_beauty_id.sh
+J=$(sbatch --parsable slurm/tune_beauty_text.sh)
+sbatch --dependency=afterok:$J slurm/final_beauty_text.sh
+J=$(sbatch --parsable slurm/tune_beauty_image.sh)
+sbatch --dependency=afterok:$J slurm/final_beauty_image.sh
+J=$(sbatch --parsable slurm/tune_beauty_fusion.sh)
+sbatch --dependency=afterok:$J slurm/final_beauty_fusion.sh
+J=$(sbatch --parsable slurm/tune_beauty_gated_ID.sh)
+sbatch --dependency=afterok:$J slurm/final_beauty_gated_ID.sh
+J=$(sbatch --parsable slurm/tune_beauty_gated_threeway.sh)
+sbatch --dependency=afterok:$J slurm/final_beauty_gated_threeway.sh

@@ -5,8 +5,9 @@ import sys
 
 from entry import ROOT, RUNS, default_config, update_dict_diff
 
-# usage: python make_tuned_run.py <base_run> <tuning_run> <new_run> <epochs>
+# usage: python make_tuned_run.py <base_run> <tuning_run> <new_run> <epochs> [seed]
 base_run, tuning_run, new_run, epochs = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+seed = int(sys.argv[5]) if len(sys.argv) > 5 else None
 
 with open(os.path.join(ROOT, RUNS, tuning_run, 'best_params.json')) as fp:
     best = json.load(fp)['best_params']
@@ -25,6 +26,10 @@ config['model']['gamma'] = best['gamma']
 config['model']['temperature'] = best['temperature']
 config['model']['interest_ratio'] = best['interest_ratio']
 config['model']['n_layers'] = best['n_layers']
+if seed is not None:
+    # the seed is read from both sections (see solvers/missrec.py and base.py)
+    config['model']['random_seed'] = seed
+    config['dataloader']['random_seed'] = seed
 
 os.makedirs(config['run_dir'], exist_ok=True)
 with open(os.path.join(config['run_dir'], 'config.json'), 'w') as fp:

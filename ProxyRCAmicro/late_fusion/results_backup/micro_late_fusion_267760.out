@@ -1,0 +1,14 @@
+Python syntax valid
+Project: /home/mathew/SRP/ProxyRCAmicro
+Device: cuda
+Run ID: 267760
+valid/id: Recall@10=0.479370, NDCG@10=0.297060
+valid/image: Recall@10=0.757860, NDCG@10=0.542388
+valid/text: Recall@10=0.734750, NDCG@10=0.521902
+LOCKED FROM VALIDATION: normalization=raw, weights(id,image,text)=(0.0, 0.5, 0.5), NDCG@10=0.575218
+test/id: baseline reproduced; NDCG@10=0.243981, max_diff=0.00000002
+test/image: baseline reproduced; NDCG@10=0.496906, max_diff=0.00130003
+test/text: baseline reproduced; NDCG@10=0.470846, max_diff=0.00146999
+MICRO LATE FUSION TEST: Recall@10=0.744100, NDCG@10=0.526052
+Result file: /home/mathew/SRP/ProxyRCAmicro/late_fusion/results/micro_late_fusion_results_267760.json
+SUCCESS: late-fusion evaluation completed.

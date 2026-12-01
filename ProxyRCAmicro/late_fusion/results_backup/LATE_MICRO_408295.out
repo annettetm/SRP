@@ -1,0 +1,17 @@
+Python syntax valid
+Project: /home/mathew/SRP/ProxyRCAmicro
+Device: cuda
+Run ID: 408295
+LOCKED FROM VALIDATION: normalization=raw, weights(id,image,text)=(0.01, 0.66, 0.33), NDCG@10=0.272902
+GATED FUSION LOCKED FROM VALIDATION: normalization=raw, NDCG@10=0.273029
+GATED2 FUSION LOCKED FROM VALIDATION: normalization=raw, NDCG@10=0.268940
+test/id: NDCG@10=0.019697, max_diff=0.00000000
+test/image: NDCG@10=0.052148, max_diff=0.00000000
+test/text: NDCG@10=0.038617, max_diff=0.00000000
+MICRO LATE FUSION TEST: Recall@10=0.100290, NDCG@10=0.054580
+MICRO GATED LATE FUSION TEST: Recall@10=0.100010, NDCG@10=0.054515
+MICRO GATED2 LATE FUSION TEST: Recall@10=0.097220, NDCG@10=0.053277
+Static result file: /home/mathew/SRP/ProxyRCAmicro/late_fusion/results/micro_late_fusion_results_408295.json
+Gated3 result file: /home/mathew/SRP/ProxyRCAmicro/late_fusion/results/gated3_results.json
+Gated2 result file: /home/mathew/SRP/ProxyRCAmicro/late_fusion/results/gated2_results.json
+SUCCESS: late-fusion evaluation completed.

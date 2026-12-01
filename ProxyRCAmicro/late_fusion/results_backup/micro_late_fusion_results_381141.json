@@ -1,0 +1,140 @@
+{
+  "run_id": "381141",
+  "project_root": "/home/mathew/SRP/ProxyRCAmicro",
+  "selection_rule": "maximize validation NDCG@10",
+  "normalization": "raw",
+  "weights": {
+    "id": 0.0,
+    "image": 0.5,
+    "text": 0.5
+  },
+  "validation_metrics": {
+    "Recall@10": 0.7935400009155273,
+    "NDCG@10": 0.576586902141571
+  },
+  "individual_test_metrics": {
+    "id": {
+      "Recall@100": 0.10291,
+      "NDCG@100": 0.03039611925765872,
+      "Recall@50": 0.07441,
+      "NDCG@50": 0.025788367200642825,
+      "Recall@20": 0.04697,
+      "NDCG@20": 0.020382587527632712,
+      "Recall@10": 0.0314,
+      "NDCG@10": 0.01644998321592808,
+      "Recall@5": 0.01993,
+      "NDCG@5": 0.012749366850852966,
+      "Recall@1": 0.00563,
+      "NDCG@1": 0.00563
+    },
+    "image": {
+      "Recall@100": 0.27653,
+      "NDCG@100": 0.0855912394952774,
+      "Recall@50": 0.20722,
+      "NDCG@50": 0.07436949232831597,
+      "Recall@20": 0.1335,
+      "NDCG@20": 0.059807157433182004,
+      "Recall@10": 0.0905,
+      "NDCG@10": 0.0489828675994277,
+      "Recall@5": 0.05895,
+      "NDCG@5": 0.03884498982667923,
+      "Recall@1": 0.01826,
+      "NDCG@1": 0.01826
+    },
+    "text": {
+      "Recall@100": 0.25751,
+      "NDCG@100": 0.0788729186142981,
+      "Recall@50": 0.19013,
+      "NDCG@50": 0.06797605327636004,
+      "Recall@20": 0.12227,
+      "NDCG@20": 0.05455824004530907,
+      "Recall@10": 0.08334,
+      "NDCG@10": 0.04475065424442291,
+      "Recall@5": 0.05433,
+      "NDCG@5": 0.035424457089304924,
+      "Recall@1": 0.0162,
+      "NDCG@1": 0.0162
+    }
+  },
+  "late_fusion_test_metrics": {
+    "Recall@100": 0.30024,
+    "NDCG@100": 0.09503770174190403,
+    "Recall@50": 0.2267,
+    "NDCG@50": 0.08313188400238752,
+    "Recall@20": 0.14692,
+    "NDCG@20": 0.06732918125882745,
+    "Recall@10": 0.10267,
+    "NDCG@10": 0.05617349958449602,
+    "Recall@5": 0.06872,
+    "NDCG@5": 0.04522949755311012,
+    "Recall@1": 0.02133,
+    "NDCG@1": 0.02133
+  },
+  "baseline_checks": {
+    "id": {
+      "reference": {
+        "Recall@1": 0.00563,
+        "NDCG@1": 0.00563,
+        "Recall@5": 0.01993,
+        "NDCG@5": 0.012749366941154004,
+        "Recall@10": 0.0314,
+        "NDCG@10": 0.016449983306229113,
+        "Recall@20": 0.04697,
+        "NDCG@20": 0.02038258761793375,
+        "Recall@50": 0.07441,
+        "NDCG@50": 0.025788378104418516,
+        "Recall@100": 0.10291,
+        "NDCG@100": 0.03039613016143441
+      },
+      "largest_absolute_difference": 1.0903775691378792e-08,
+      "passed": true,
+      "reference_stale": false,
+      "status": "reproduced"
+    },
+    "image": {
+      "reference": {
+        "Recall@1": 0.01826,
+        "NDCG@1": 0.01826,
+        "Recall@5": 0.05895,
+        "NDCG@5": 0.038845428296625614,
+        "Recall@10": 0.0905,
+        "NDCG@10": 0.04898330606937409,
+        "Recall@20": 0.1335,
+        "NDCG@20": 0.05980759590312838,
+        "Recall@50": 0.20722,
+        "NDCG@50": 0.07436994240030646,
+        "Recall@100": 0.27653,
+        "NDCG@100": 0.08559170123755931
+      },
+      "largest_absolute_difference": 4.617422819097605e-07,
+      "passed": true,
+      "reference_stale": false,
+      "status": "reproduced"
+    },
+    "text": {
+      "reference": {
+        "Recall@1": 0.01647,
+        "NDCG@1": 0.01647,
+        "Recall@5": 0.0546,
+        "NDCG@5": 0.035753382427096365,
+        "Recall@10": 0.08388,
+        "NDCG@10": 0.0451655613553524,
+        "Recall@20": 0.12229,
+        "NDCG@20": 0.05483665271833539,
+        "Recall@50": 0.19018,
+        "NDCG@50": 0.06826045786261559,
+        "Recall@100": 0.25754,
+        "NDCG@100": 0.07915407932028175
+      },
+      "largest_absolute_difference": 0.0005399999999999988,
+      "passed": true,
+      "reference_stale": false,
+      "status": "reproduced"
+    }
+  },
+  "score_files": [
+    "/home/mathew/SRP/ProxyRCAmicro/late_fusion/scores/valid_id_381141.npz",
+    "/home/mathew/SRP/ProxyRCAmicro/late_fusion/scores/valid_image_381141.npz",
+    "/home/mathew/SRP/ProxyRCAmicro/late_fusion/scores/valid_text_381141.npz"
+  ]
+}

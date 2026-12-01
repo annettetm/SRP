@@ -1,0 +1,105 @@
+--- a/datasets.py
++++ b/datasets.py
+@@ -430,7 +430,9 @@
+                  target: str,  # 'valid', 'test'
+                  sequence_len: int,
+                  valid_num_negatives: int = 100,
+-                 random_seed: Optional[int] = None
++                 random_seed: Optional[int] = None,
++                 valid_full_ranking: bool = False,
++                 valid_max_users: Optional[int] = None,
+                  ):
+ 
+         # params
+@@ -439,6 +441,8 @@
+         self.sequence_len = sequence_len
+         self.valid_num_negatives = valid_num_negatives
+         self.random_seed = random_seed
++        self.valid_full_ranking = valid_full_ranking
++        self.valid_max_users = valid_max_users
+ 
+         # rng
+         if random_seed is None:
+@@ -486,6 +490,10 @@
+                 if uindex not in self.uindex2urows_train and uindex not in self.uindex2urows_valid:
+                     continue
+                 self.uindices.append(uindex)
++        if target == 'valid' and self.valid_max_users and len(self.uindices) > self.valid_max_users:
++            # fixed subsample so every epoch / every trial is scored on the same users
++            self.uindices = sorted(self.uindices)
++            self.uindices = random.Random(12345).sample(self.uindices, self.valid_max_users)
+         self.iindexset_known = set()
+         self.uindex2iindexset = {}
+         for uindex, urows in self.uindex2urows_train.items():
+@@ -560,17 +568,29 @@
+ 
+         # sample negatives
+         if self.target == 'valid':
+-            negative_tokens = set()
+             iindexset_user = self.uindex2iindexset[uindex]
+-            num_iindices_known = len(self.iindices_known)
+-            while len(negative_tokens) < self.valid_num_negatives:
+-                while True:
+-                    sampled_index = self.rng.randrange(0, num_iindices_known)
+-                    negative_iindex = self.iindices_known[sampled_index]
+-                    if negative_iindex not in iindexset_user and negative_iindex not in negative_tokens:
+-                        break
+-                negative_tokens.add(negative_iindex)
+-            negative_tokens = list(negative_tokens)
++            if self.valid_full_ranking:
++                # same candidate set as the test protocol: every item the user has not seen
++                negative_tokens = [
++                    iindex for iindex in range(1, self.num_items + 1)
++                    if iindex not in iindexset_user
++                ]
++            else:
++                # per-user RNG -> the *same* negatives every epoch (old code re-drew them each call)
++                if self.random_seed is None:
++                    rng = self.rng
++                else:
++                    rng = random.Random(self.random_seed * 1000003 + int(uindex))
++                negative_tokens = set()
++                num_iindices_known = len(self.iindices_known)
++                while len(negative_tokens) < self.valid_num_negatives:
++                    while True:
++                        sampled_index = rng.randrange(0, num_iindices_known)
++                        negative_iindex = self.iindices_known[sampled_index]
++                        if negative_iindex not in iindexset_user and negative_iindex not in negative_tokens:
++                            break
++                    negative_tokens.add(negative_iindex)
++                negative_tokens = list(negative_tokens)
+         elif self.target == 'test':
+             seen_iindices = self.uindex2iindexset_all[uindex]
+             negative_tokens = [
+--- a/solvers/base.py
++++ b/solvers/base.py
+@@ -407,6 +407,8 @@
+             sequence_len=CD['sequence_len'],
+             valid_num_negatives=CD['valid_num_negatives'],
+             random_seed=CD['random_seed'],
++            valid_full_ranking=CD.get('valid_full_ranking', False),
++            valid_max_users=CD.get('valid_max_users', None),
+         )
+         self.test_dataset = EvalDataset(
+             name=C['dataset'],
+--- a/tools/utils.py
++++ b/tools/utils.py
+@@ -38,10 +38,16 @@
+ 
+ 
+ def init_eval_dataloader(dataset: Dataset, config: dict):
++    target = getattr(dataset, 'target', None)
++    if target == 'test' or getattr(dataset, 'valid_full_ranking', False):
++        eval_batch_size = 1   # ~num_items candidates per user -> one user per batch
++    elif target == 'valid':
++        eval_batch_size = config['train'].get('valid_batch_size', config['train']['batch_size'])
++    else:
++        eval_batch_size = config['train']['batch_size']
+     return DataLoader(
+         dataset,
+-        #batch_size=config['train']['batch_size'],
+-        batch_size=1 if getattr(dataset, 'target', None) == 'test' else config['train']['batch_size'],
++        batch_size=eval_batch_size,
+         shuffle=False,
+         num_workers=config['envs']['CPU_COUNT'],
+         pin_memory=True,

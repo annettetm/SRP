@@ -1,0 +1,120 @@
+Python syntax valid
+Project: /home/mathew/SRP/ProxyRCAmicro
+Device: cuda
+Run ID: 381141
+valid/id: Recall@10=0.489040, NDCG@10=0.302536
+valid/image: Recall@10=0.759850, NDCG@10=0.545261
+valid/text: Recall@10=0.734740, NDCG@10=0.522071
+LOCKED FROM VALIDATION: normalization=raw, weights(id,image,text)=(0.0, 0.5, 0.5), NDCG@10=0.576587
+GATED FUSION LOCKED FROM VALIDATION: normalization=raw, mean_weights(id,image,text)=(0.18252810835838318, 0.3725631535053253, 0.46451500058174133), NDCG@10=0.575811
+GATED2 FUSION LOCKED FROM VALIDATION: normalization=minmax, mean_weights(id,image,text)=(0.1240202859044075, 0.47113585472106934, 0.47113585472106934), NDCG@10=0.572842
+Test users processed: 1000/100000
+Test users processed: 2000/100000
+Test users processed: 3000/100000
+Test users processed: 4000/100000
+Test users processed: 5000/100000
+Test users processed: 6000/100000
+Test users processed: 7000/100000
+Test users processed: 8000/100000
+Test users processed: 9000/100000
+Test users processed: 10000/100000
+Test users processed: 11000/100000
+Test users processed: 12000/100000
+Test users processed: 13000/100000
+Test users processed: 14000/100000
+Test users processed: 15000/100000
+Test users processed: 16000/100000
+Test users processed: 17000/100000
+Test users processed: 18000/100000
+Test users processed: 19000/100000
+Test users processed: 20000/100000
+Test users processed: 21000/100000
+Test users processed: 22000/100000
+Test users processed: 23000/100000
+Test users processed: 24000/100000
+Test users processed: 25000/100000
+Test users processed: 26000/100000
+Test users processed: 27000/100000
+Test users processed: 28000/100000
+Test users processed: 29000/100000
+Test users processed: 30000/100000
+Test users processed: 31000/100000
+Test users processed: 32000/100000
+Test users processed: 33000/100000
+Test users processed: 34000/100000
+Test users processed: 35000/100000
+Test users processed: 36000/100000
+Test users processed: 37000/100000
+Test users processed: 38000/100000
+Test users processed: 39000/100000
+Test users processed: 40000/100000
+Test users processed: 41000/100000
+Test users processed: 42000/100000
+Test users processed: 43000/100000
+Test users processed: 44000/100000
+Test users processed: 45000/100000
+Test users processed: 46000/100000
+Test users processed: 47000/100000
+Test users processed: 48000/100000
+Test users processed: 49000/100000
+Test users processed: 50000/100000
+Test users processed: 51000/100000
+Test users processed: 52000/100000
+Test users processed: 53000/100000
+Test users processed: 54000/100000
+Test users processed: 55000/100000
+Test users processed: 56000/100000
+Test users processed: 57000/100000
+Test users processed: 58000/100000
+Test users processed: 59000/100000
+Test users processed: 60000/100000
+Test users processed: 61000/100000
+Test users processed: 62000/100000
+Test users processed: 63000/100000
+Test users processed: 64000/100000
+Test users processed: 65000/100000
+Test users processed: 66000/100000
+Test users processed: 67000/100000
+Test users processed: 68000/100000
+Test users processed: 69000/100000
+Test users processed: 70000/100000
+Test users processed: 71000/100000
+Test users processed: 72000/100000
+Test users processed: 73000/100000
+Test users processed: 74000/100000
+Test users processed: 75000/100000
+Test users processed: 76000/100000
+Test users processed: 77000/100000
+Test users processed: 78000/100000
+Test users processed: 79000/100000
+Test users processed: 80000/100000
+Test users processed: 81000/100000
+Test users processed: 82000/100000
+Test users processed: 83000/100000
+Test users processed: 84000/100000
+Test users processed: 85000/100000
+Test users processed: 86000/100000
+Test users processed: 87000/100000
+Test users processed: 88000/100000
+Test users processed: 89000/100000
+Test users processed: 90000/100000
+Test users processed: 91000/100000
+Test users processed: 92000/100000
+Test users processed: 93000/100000
+Test users processed: 94000/100000
+Test users processed: 95000/100000
+Test users processed: 96000/100000
+Test users processed: 97000/100000
+Test users processed: 98000/100000
+Test users processed: 99000/100000
+Test users processed: 100000/100000
+test/id: baseline reproduced; NDCG@10=0.016450, max_diff=0.00000001
+test/image: baseline reproduced; NDCG@10=0.048983, max_diff=0.00000046
+test/text: baseline reproduced; NDCG@10=0.044751, max_diff=0.00054000
+MICRO STATIC LATE FUSION TEST: Recall@10=0.102670, NDCG@10=0.056173
+MICRO GATED3 LATE FUSION TEST: Recall@10=0.103100, NDCG@10=0.056266
+MICRO GATED2 LATE FUSION TEST: Recall@10=0.100640, NDCG@10=0.055153
+Result file: /home/mathew/SRP/ProxyRCAmicro/late_fusion/results/micro_late_fusion_results_381141.json
+Result file: /home/mathew/SRP/ProxyRCAmicro/late_fusion/results/micro_gated3_results.json
+Result file: /home/mathew/SRP/ProxyRCAmicro/late_fusion/results/micro_gated2_results.json
+SUCCESS: late-fusion evaluation completed.

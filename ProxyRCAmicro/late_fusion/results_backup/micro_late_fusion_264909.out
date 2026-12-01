@@ -1,0 +1,9 @@
+Python syntax valid
+Project: /home/mathew/SRP/ProxyRCAmicro
+Device: cuda
+Run ID: 264909
+valid/id: Recall@10=0.479370, NDCG@10=0.297060
+valid/image: Recall@10=0.099050, NDCG@10=0.044886
+valid/text: Recall@10=0.100590, NDCG@10=0.045348
+LOCKED FROM VALIDATION: normalization=raw, weights(id,image,text)=(1.0, 0.0, 0.0), NDCG@10=0.297060
+test/id: baseline reproduced; NDCG@10=0.243981, max_diff=0.00000002

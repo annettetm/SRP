@@ -136,7 +136,7 @@ def fit_id_content_score_gate(normalized_scores, labels, device, epochs=100):
     )
 
 
-def _apply_score_gate(gate, normalized_scores):
+def _apply_score_gate(gate, normalized_scores, target_indices=None):
     inputs, valid_mask, _ = _prepare_inputs(normalized_scores)
     with torch.no_grad():
         fused_scores, weights = gate(
@@ -149,12 +149,26 @@ def _apply_score_gate(gate, normalized_scores):
 
     weights = weights.cpu().numpy()
     mean_weights = weights[valid_mask].mean(axis=0)
+    if target_indices is not None:
+        target_indices = np.asarray(target_indices, dtype=np.int64)
+        if target_indices.shape != (weights.shape[0],):
+            raise ValueError("target_indices must contain one candidate index per user")
+        rows = np.arange(weights.shape[0])
+        if np.any(target_indices < 0) or np.any(
+            target_indices >= weights.shape[1]
+        ) or np.any(~valid_mask[rows, target_indices]):
+            raise ValueError("target_indices must point to valid candidates")
+        return (
+            fused_scores.cpu().numpy(),
+            mean_weights,
+            weights[rows, target_indices],
+        )
     return fused_scores.cpu().numpy(), mean_weights
 
 
-def apply_three_way_score_gate(gate, normalized_scores):
-    return _apply_score_gate(gate, normalized_scores)
+def apply_three_way_score_gate(gate, normalized_scores, target_indices=None):
+    return _apply_score_gate(gate, normalized_scores, target_indices)
 
 
-def apply_id_content_score_gate(gate, normalized_scores):
-    return _apply_score_gate(gate, normalized_scores)
+def apply_id_content_score_gate(gate, normalized_scores, target_indices=None):
+    return _apply_score_gate(gate, normalized_scores, target_indices)

@@ -44,11 +44,11 @@ RESULTS_DIR = PROJECT_ROOT / "late_fusion" / "results"
 
 REFERENCE_RESULTS = {
     "id": PROJECT_ROOT
-    / "runs/micro_id/proxyrca/data/results_mean.json",
+    / "runs/micro_id/proxyrca_final_s1/data/results_mean.json",
     "image": PROJECT_ROOT
-    / "runs/micro_image/proxyrca/data/results_mean.json",
+    / "runs/micro_image/proxyrca_final_s1/data/results_mean.json",
     "text": PROJECT_ROOT
-    / "runs/micro_text/proxyrca/data/results_mean.json",
+    / "runs/micro_text/proxyrca_final_s1/data/results_mean.json",
 }
 
 
@@ -59,7 +59,7 @@ def load_config(mode, run_dir=None):
             PROJECT_ROOT
             / "runs"
             / f"micro_{mode}"
-            / "proxyrca"
+            / "proxyrca_final_s1"
         )
     )
     path = run_dir / "config-lock.json"
@@ -548,7 +548,7 @@ def validate_baseline(mode, calculated):
         PROJECT_ROOT
         / "runs"
         / f"micro_{mode}"
-        / "proxyrca"
+        / "proxyrca_final_s1"
         / "pths"
         / "model.pth"
     )

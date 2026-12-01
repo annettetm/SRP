@@ -38,10 +38,16 @@ def init_train_dataloader(dataset: Dataset, config: dict):
 
 
 def init_eval_dataloader(dataset: Dataset, config: dict):
+    target = getattr(dataset, 'target', None)
+    if target == 'test' or getattr(dataset, 'valid_full_ranking', False):
+        eval_batch_size = 1   # ~num_items candidates per user -> one user per batch
+    elif target == 'valid':
+        eval_batch_size = config['train'].get('valid_batch_size', config['train']['batch_size'])
+    else:
+        eval_batch_size = config['train']['batch_size']
     return DataLoader(
         dataset,
-        #batch_size=config['train']['batch_size'],
-        batch_size=1 if getattr(dataset, 'target', None) == 'test' else config['train']['batch_size'],
+        batch_size=eval_batch_size,
         shuffle=False,
         num_workers=config['envs']['CPU_COUNT'],
         pin_memory=True,

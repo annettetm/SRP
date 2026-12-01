@@ -280,6 +280,42 @@ def calculate_metrics(scores, labels, ks):
     return means
 
 
+def target_indices_from_labels(labels):
+    labels = np.asarray(labels)
+    if labels.ndim != 2 or np.any(labels.sum(axis=1) != 1):
+        raise ValueError("Expected exactly one positive candidate per test user")
+    return labels.argmax(axis=1).astype(np.int64, copy=False)
+
+
+def calculate_positive_ranks(scores, target_indices):
+    scores = np.asarray(scores)
+    target_indices = np.asarray(target_indices, dtype=np.int64)
+    if scores.ndim != 2 or target_indices.shape != (scores.shape[0],):
+        raise ValueError("Scores and target indices have incompatible shapes")
+    rows = np.arange(scores.shape[0])
+    target_scores = scores[rows, target_indices]
+    if not np.isfinite(target_scores).all():
+        raise ValueError("A positive candidate has a non-finite score")
+
+    candidate_indices = np.arange(scores.shape[1])
+    ranks = (
+        (scores > target_scores[:, None])
+        | (
+            (scores == target_scores[:, None])
+            & (candidate_indices[None, :] < target_indices[:, None])
+        )
+    ).sum(axis=1)
+    return ranks.astype(np.int32, copy=False)
+
+
+def save_per_user_test(path, data):
+    temporary_path = path.with_suffix(".npz.tmp")
+    with temporary_path.open("wb") as file:
+        np.savez_compressed(file, **data)
+    temporary_path.replace(path)
+    return path
+
+
 def normalize_scores(scores, method):
     scores = scores.astype(np.float32, copy=False)
     valid_mask = np.isfinite(scores)
@@ -426,6 +462,30 @@ def search_weights(valid_scores, valid_labels):
             best["weights"],
         ):
             best = {
+                "normalization": normalization,
+                "weights": weights,
+                "metrics": metrics,
+            }
+
+    return best
+
+
+def search_equal_weight_fusion(valid_scores, valid_labels):
+    weights = (1 / 3, 1 / 3, 1 / 3)
+    best = None
+
+    for normalization in NORMALIZATIONS:
+        normalized = {
+            mode: normalize_scores(valid_scores[mode], normalization)
+            for mode in MODES
+        }
+        fused = fuse_scores(normalized, weights)
+        metrics = calculate_metrics(fused, valid_labels, [10])
+        key = (metrics["NDCG@10"], metrics["Recall@10"])
+
+        if best is None or key > best["key"]:
+            best = {
+                "key": key,
                 "normalization": normalization,
                 "weights": weights,
                 "metrics": metrics,
@@ -627,6 +687,17 @@ def main():
     locked_normalization = best["normalization"]
     locked_weights = tuple(best["weights"])
 
+    equal_best = search_equal_weight_fusion(
+        valid_scores,
+        valid_metadata["labels"],
+    )
+    print(
+        "EQUAL-WEIGHT FUSION LOCKED FROM VALIDATION: "
+        f"normalization={equal_best['normalization']}, "
+        f"weights(id,image,text)={equal_best['weights']}, "
+        f"NDCG@10={equal_best['metrics']['NDCG@10']:.6f}"
+    )
+
     print(
         "LOCKED FROM VALIDATION: "
         f"normalization={locked_normalization}, "
@@ -754,6 +825,24 @@ def main():
         KS_TEST,
     )
 
+    equal_normalized_test_scores = {
+        mode: normalize_scores(
+            test_scores[mode],
+            equal_best["normalization"],
+        )
+        for mode in MODES
+    }
+    equal_test_scores = fuse_scores(
+        equal_normalized_test_scores,
+        equal_best["weights"],
+    )
+    equal_test_metrics = calculate_metrics(
+        equal_test_scores,
+        test_metadata["labels"],
+        KS_TEST,
+    )
+    target_indices = target_indices_from_labels(test_metadata["labels"])
+
     gated_normalized_test_scores = {
         mode: normalize_scores(
             test_scores[mode],
@@ -763,9 +852,14 @@ def main():
     }
     gated_model = ThreeWayScoreGate().to(device)
     gated_model.load_state_dict(gated_best["gate_state"])
-    gated_test_scores, gated_test_mean_weights = apply_three_way_score_gate(
+    (
+        gated_test_scores,
+        gated_test_mean_weights,
+        gated_test_target_weights,
+    ) = apply_three_way_score_gate(
         gated_model,
         gated_normalized_test_scores,
+        target_indices,
     )
     gated_test_metrics = calculate_metrics(
         gated_test_scores,
@@ -781,16 +875,64 @@ def main():
     }
     gated2_model = IdContentScoreGate().to(device)
     gated2_model.load_state_dict(gated2_best["gate_state"])
-    gated2_test_scores, gated2_test_mean_weights = (
+    (
+        gated2_test_scores,
+        gated2_test_mean_weights,
+        gated2_test_target_weights,
+    ) = (
         apply_id_content_score_gate(
             gated2_model,
             gated2_normalized_test_scores,
+            target_indices,
         )
     )
     gated2_test_metrics = calculate_metrics(
         gated2_test_scores,
         test_metadata["labels"],
         KS_TEST,
+    )
+
+    row_indices = np.arange(len(target_indices))
+    per_user_test = {
+        "users": test_metadata["users"],
+        "target_item": test_metadata["candidates"][
+            row_indices,
+            target_indices,
+        ],
+        "rank_id": calculate_positive_ranks(
+            test_scores["id"],
+            target_indices,
+        ),
+        "rank_image": calculate_positive_ranks(
+            test_scores["image"],
+            target_indices,
+        ),
+        "rank_text": calculate_positive_ranks(
+            test_scores["text"],
+            target_indices,
+        ),
+        "rank_static": calculate_positive_ranks(
+            fused_test_scores,
+            target_indices,
+        ),
+        "rank_equal": calculate_positive_ranks(
+            equal_test_scores,
+            target_indices,
+        ),
+        "rank_gated2": calculate_positive_ranks(
+            gated2_test_scores,
+            target_indices,
+        ),
+        "rank_gated3": calculate_positive_ranks(
+            gated_test_scores,
+            target_indices,
+        ),
+        "weights_gated2": gated2_test_target_weights,
+        "weights_gated3": gated_test_target_weights,
+    }
+    per_user_test_path = save_per_user_test(
+        RESULTS_DIR / "per_user_test.npz",
+        per_user_test,
     )
 
     static_result = {
@@ -807,6 +949,24 @@ def main():
         "individual_test_metrics": individual_test_metrics,
         "late_fusion_test_metrics": fused_test_metrics,
         "baseline_checks": baseline_checks,
+        "score_files": score_files,
+    }
+
+    equal_result = {
+        "run_id": run_id,
+        "project_root": str(PROJECT_ROOT),
+        "fusion": "fixed equal-weight average of ID, image, and text scores",
+        "selection_rule": (
+            "fixed weights of 1/3 each; maximize validation NDCG@10 "
+            "over score normalization"
+        ),
+        "normalization": equal_best["normalization"],
+        "weights": {
+            mode: weight
+            for mode, weight in zip(MODES, equal_best["weights"])
+        },
+        "validation_metrics": equal_best["metrics"],
+        "test_metrics": equal_test_metrics,
         "score_files": score_files,
     }
 
@@ -866,8 +1026,10 @@ def main():
     gated2_result_path = (
         RESULTS_DIR / "gated2_results.json"
     )
+    equal_result_path = RESULTS_DIR / "equal3_results.json"
     for result_path, result_data in (
         (static_result_path, static_result),
+        (equal_result_path, equal_result),
         (gated_result_path, gated_result),
         (gated2_result_path, gated2_result),
     ):
@@ -882,6 +1044,11 @@ def main():
         f"NDCG@10={fused_test_metrics['NDCG@10']:.6f}"
     )
     print(
+        "BEAUTY EQUAL-WEIGHT LATE FUSION TEST: "
+        f"Recall@10={equal_test_metrics['Recall@10']:.6f}, "
+        f"NDCG@10={equal_test_metrics['NDCG@10']:.6f}"
+    )
+    print(
         "BEAUTY GATED LATE FUSION TEST: "
         f"Recall@10={gated_test_metrics['Recall@10']:.6f}, "
         f"NDCG@10={gated_test_metrics['NDCG@10']:.6f}"
@@ -892,8 +1059,10 @@ def main():
         f"NDCG@10={gated2_test_metrics['NDCG@10']:.6f}"
     )
     print(f"Static result file: {static_result_path}")
+    print(f"Equal-weight result file: {equal_result_path}")
     print(f"Gated3 result file: {gated_result_path}")
     print(f"Gated2 result file: {gated2_result_path}")
+    print(f"Per-user test ranks: {per_user_test_path}")
     print("SUCCESS: late-fusion evaluation completed.")
 
 

@@ -1,0 +1,2 @@
+[2026-11-22T17:28:46.204] error: Detected 1 oom_kill event in StepId=403436.1. Some of the step tasks have been OOM Killed.
+srun: error: stud-000: task 0: Out Of Memory

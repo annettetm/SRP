@@ -1,0 +1,45 @@
+{
+  "run_id": "409830_final_s2",
+  "project_root": "/home/mathew/SRP/ProxyRCA1",
+  "gate": "candidate-wise sigmoid between ID and mean image/text scores",
+  "selection_rule": "maximize validation NDCG@10",
+  "normalization": "zscore",
+  "validation_metrics": {
+    "Recall@10": 0.3772943615913391,
+    "NDCG@10": 0.21903429925441742
+  },
+  "validation_mean_weights": {
+    "id": 0.18047963082790375,
+    "image": 0.40975767374038696,
+    "text": 0.40975767374038696
+  },
+  "test_mean_weights": {
+    "id": 0.18059362471103668,
+    "image": 0.4281744360923767,
+    "text": 0.4281744360923767
+  },
+  "test_metrics": {
+    "Recall@100": 0.11896669119596481,
+    "NDCG@100": 0.03349146991968155,
+    "Recall@50": 0.08021754026412964,
+    "NDCG@50": 0.027217216789722443,
+    "Recall@20": 0.04622705653309822,
+    "NDCG@20": 0.02046079747378826,
+    "Recall@10": 0.027872195467352867,
+    "NDCG@10": 0.015769662335515022,
+    "Recall@5": 0.01767505146563053,
+    "NDCG@5": 0.01241618487983942,
+    "Recall@1": 0.006798096466809511,
+    "NDCG@1": 0.006798096466809511
+  },
+  "projection_weight": [
+    [
+      -0.45827803015708923,
+      -0.42786115407943726,
+      -0.5494251847267151
+    ]
+  ],
+  "projection_bias": [
+    -1.7552685737609863
+  ]
+}

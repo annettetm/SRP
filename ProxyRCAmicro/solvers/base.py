@@ -407,6 +407,8 @@ class BaseSolver:
             sequence_len=CD['sequence_len'],
             valid_num_negatives=CD['valid_num_negatives'],
             random_seed=CD['random_seed'],
+            valid_full_ranking=CD.get('valid_full_ranking', False),
+            valid_max_users=CD.get('valid_max_users', None),
         )
         self.test_dataset = EvalDataset(
             name=C['dataset'],

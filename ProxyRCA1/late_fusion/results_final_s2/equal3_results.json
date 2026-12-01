@@ -1,0 +1,38 @@
+{
+  "run_id": "409830_final_s2",
+  "project_root": "/home/mathew/SRP/ProxyRCA1",
+  "fusion": "fixed equal-weight average of ID, image, and text scores",
+  "selection_rule": "fixed weights of 1/3 each; maximize validation NDCG@10 over score normalization",
+  "normalization": "raw",
+  "weights": {
+    "id": 0.3333333333333333,
+    "image": 0.3333333333333333,
+    "text": 0.3333333333333333
+  },
+  "validation_metrics": {
+    "Recall@10": 0.3596193194389343,
+    "NDCG@10": 0.20990608632564545
+  },
+  "test_metrics": {
+    "Recall@100": 0.11080897599458694,
+    "NDCG@100": 0.030575493350625038,
+    "Recall@50": 0.06866077333688736,
+    "NDCG@50": 0.023812945932149887,
+    "Recall@20": 0.03806934133172035,
+    "NDCG@20": 0.017691105604171753,
+    "Recall@10": 0.026512576267123222,
+    "NDCG@10": 0.014859119430184364,
+    "Recall@5": 0.016315432265400887,
+    "NDCG@5": 0.011629664339125156,
+    "Recall@1": 0.006798096466809511,
+    "NDCG@1": 0.006798096466809511
+  },
+  "score_files": [
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/valid_id_409830_final_s2.npz",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/valid_image_409830_final_s2.npz",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/valid_text_409830_final_s2.npz",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/test_id_409830_final_s2.npz",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/test_image_409830_final_s2.npz",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/test_text_409830_final_s2.npz"
+  ]
+}

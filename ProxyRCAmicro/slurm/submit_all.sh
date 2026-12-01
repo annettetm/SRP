@@ -1,0 +1,12 @@
+J=$(sbatch --parsable slurm/tune_micro_id.sh)
+sbatch --dependency=afterok:$J slurm/final_micro_id.sh
+J=$(sbatch --parsable slurm/tune_micro_text.sh)
+sbatch --dependency=afterok:$J slurm/final_micro_text.sh
+J=$(sbatch --parsable slurm/tune_micro_image.sh)
+sbatch --dependency=afterok:$J slurm/final_micro_image.sh
+J=$(sbatch --parsable slurm/tune_micro_fusion.sh)
+sbatch --dependency=afterok:$J slurm/final_micro_fusion.sh
+J=$(sbatch --parsable slurm/tune_micro_gated_ID.sh)
+sbatch --dependency=afterok:$J slurm/final_micro_gated_ID.sh
+J=$(sbatch --parsable slurm/tune_micro_gated_threeway.sh)
+sbatch --dependency=afterok:$J slurm/final_micro_gated_threeway.sh
