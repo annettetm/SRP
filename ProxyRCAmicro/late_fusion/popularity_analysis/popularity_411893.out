@@ -1,0 +1,15 @@
+========================================
+MICRO POPULARITY ANALYSIS
+========================================
+Date: Tue Dec  1 15:04:16 CET 2026
+Node: test-000
+Project: /home/mathew/SRP/ProxyRCAmicro
+Starting popularity analysis...
+Project: /home/mathew/SRP/ProxyRCAmicro
+Device: cuda
+Outputs: /home/mathew/SRP/ProxyRCAmicro/late_fusion/popularity_analysis
+GPU: NVIDIA GeForce GTX 1080 Ti
+Popularity cutoffs (training interactions):
+  micro_fusion: unpopular <= 8.00; medium <= 26.00; popular > 26.00
+  micro_text: unpopular <= 8.00; medium <= 26.00; popular > 26.00
+  micro_id: unpopular <= 8.00; medium <= 26.00; popular > 26.00

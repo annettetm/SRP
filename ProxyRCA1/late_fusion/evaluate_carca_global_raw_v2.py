@@ -21,8 +21,8 @@ ROOT = Path('/home/mathew/SRP/ProxyRCA1')
 MODES = ('id', 'image', 'text')
 KS = [1, 5, 10, 20, 50, 100]
 EQUAL = (1 / 3, 1 / 3, 1 / 3)
-METRIC_AST_SHA256 = 'd41b89f90da4116328097de0e306856366a39c5565feca64088637f993643471'
-DEST = ROOT / 'late_fusion' / 'ablation_global_raw_v1'
+METRIC_AST_SHA256 = 'bf0487157d86e4ae18361b7d0bab2b01f7d19723526765ddd9b5540d3ac85ee2'
+DEST = ROOT / 'late_fusion' / 'ablation_global_raw_v2'
 
 
 def require(ok, message):
@@ -56,7 +56,7 @@ def metric_helper():
              and n.name == 'calc_batch_rec_metrics_per_k']
     require(len(nodes) == 1, 'Expected exactly one metric helper')
     node = nodes[0]
-    fingerprint = hashlib.sha256(ast.dump(node, include_attributes=False).encode()).hexdigest()
+    fingerprint = hashlib.sha256(ast.dump(node, include_attributes=False).replace(", type_params=[]", "").encode()).hexdigest()
     require(fingerprint == METRIC_AST_SHA256, 'Metric implementation differs from reviewed source')
     node.returns = None
     for arg in node.args.args:

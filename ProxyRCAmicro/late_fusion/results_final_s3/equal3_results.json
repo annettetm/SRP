@@ -1,0 +1,29 @@
+{
+  "run_id": "410233_final_s3",
+  "selection_rule": "fixed equal weights; normalization chosen by validation NDCG@10",
+  "normalization": "raw",
+  "weights": {
+    "id": 0.3333333333333333,
+    "image": 0.3333333333333333,
+    "text": 0.3333333333333333
+  },
+  "validation_metrics": {
+    "Recall@10": 0.42722,
+    "NDCG@10": 0.27903593815267086
+  },
+  "test_metrics": {
+    "Recall@1": 0.02183,
+    "NDCG@1": 0.02183,
+    "Recall@5": 0.06796,
+    "NDCG@5": 0.04504804725650249,
+    "Recall@10": 0.1037,
+    "NDCG@10": 0.056526941372959674,
+    "Recall@20": 0.14803,
+    "NDCG@20": 0.06769035654171876,
+    "Recall@50": 0.22631,
+    "NDCG@50": 0.08320182413765248,
+    "Recall@100": 0.29793,
+    "NDCG@100": 0.09479117789675087
+  },
+  "num_test_users": 100000
+}

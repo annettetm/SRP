@@ -1,0 +1,97 @@
+{
+  "dataset": "beauty",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "source_job": "409830",
+  "experiment": "Remove one score branch from fixed equal-weight late fusion",
+  "normalization": "raw for every condition",
+  "weight_order": [
+    "id",
+    "image",
+    "text"
+  ],
+  "conditions": {
+    "full_equal": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "without_id": [
+      0.0,
+      0.5,
+      0.5
+    ],
+    "without_image": [
+      0.5,
+      0.0,
+      0.5
+    ],
+    "without_text": [
+      0.5,
+      0.5,
+      0.0
+    ]
+  },
+  "no_training_or_weight_selection": true,
+  "metric_policy": "Unchanged verified CARCA torch.topk and metric helper",
+  "job_id": "411511",
+  "input_sha256": {
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/evaluate_carca_global_raw_v2.py": "c1016e48cf19ededc849f5c57653b631364acd6b4be5bfd70c86a3483ceacc58",
+    "/home/mathew/SRP/ProxyRCA1/tools/metrics.py": "2d8397a3364c0e0e5972bbf59f61c4ce0f73aa085a85be9a1b38f214d4b9d95a",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/evaluate_beauty_late_fusion.py": "4d687d3af96b5af6d6a6b374b7afb7d05d629c83a26e44da01cc0d9d64b6e214",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/results_final_s1/beauty_late_fusion_results_409830_final_s1.json": "66c3350fddff9b6a23bc7261f0246b633dfc896ecb7523a7e45c3b545bb80cd4",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/results_final_s1/equal3_results.json": "cc858c1dc9c49ffc3bdaaa984a9bc7bb47c368efdeed193c2b366911481edd61",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s1/valid_id_409830_final_s1.npz": "66caa8633274c88fae6399586f12af5d7b63d0e1c076391d46015c83f1237e3e",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s1/valid_image_409830_final_s1.npz": "a5093a4624f11c0054b388c752d128745a6f0fdffa2621d3f0b2f33700de5cab",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s1/valid_text_409830_final_s1.npz": "2c676d5d2b167980288a935207de1578712da3644066fc8186d30caaad54cfb0",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s1/test_id_409830_final_s1.npz": "997a0d44aa73f245e391917bcb11b53f9f2842aa7541079da91546bb6ee73363",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s1/test_image_409830_final_s1.npz": "8242fee12508dd08f69d0d576d8a1aad7bbd3374c6bd8f6c6317007a8da6ca14",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s1/test_text_409830_final_s1.npz": "fe0f6ff746c03ca100fbacfc6ff2af061cd60ebc853b87299981027ba0346a0f",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_id/proxyrca_final_s1/config-lock.json": "b464ec119b39835b6471eb0f6c99286fdd266164364f53e30ecca9f37cef7bd8",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_id/proxyrca_final_s1/data/results_mean.json": "93c67c6fd7995de89e80863bd9d89fc9cfdea4103d8c02022c4b2b2e07b4388a",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_id/proxyrca_final_s1/pths/model.pth": "4f18e9fe8155cadb081f16dc3bca9e0529396b99d851c83ab970dbe3a0e52e94",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_image/proxyrca_final_s1/config-lock.json": "a58ea9f03eedefe6e7d1ac839860c9dfa9e649db13f894465cb9489e4617468c",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_image/proxyrca_final_s1/data/results_mean.json": "04fc774bc8c99850fbdcb7007a41b3caa5617ca51f2d2069191eeaf59eeb2968",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_image/proxyrca_final_s1/pths/model.pth": "76a6ccac12db5de4281e2ad5f727c193722800b2f0a6334049a3cf1bc1bf616d",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_text/proxyrca_final_s1/config-lock.json": "ccdbd080328aca4bd2bd3fbf6560266b8797068981ac04361747100310ca63ea",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_text/proxyrca_final_s1/data/results_mean.json": "dea00e4661f0ffb4e35487a38a1b8227fd56a2c367997a257de5d2345b416b66",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_text/proxyrca_final_s1/pths/model.pth": "42e61619b44dc68a96e9bd44cb6427862f1bd7440a77e5d2c23b4005200b232b",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/results_final_s2/beauty_late_fusion_results_409830_final_s2.json": "7a227fb567375d79829ab67821a8df1628bdd569e26d9ddca411c534b95a293d",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/results_final_s2/equal3_results.json": "695804b4055b963579ff5a5c7e7649986b98662fa81dcbcf2291a18c1d08eb88",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/valid_id_409830_final_s2.npz": "f7e59cf283f618d2336737233b97a2420def8b343a846f5ed7995e89c02ef46e",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/valid_image_409830_final_s2.npz": "a3e9d50f52b483261d6072d49f325dd9522da82f6e81604b3074a53f5701e934",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/valid_text_409830_final_s2.npz": "37275599e1abc65055caf98a550a1978a51c3be14b1d0c7733576add043e96a3",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/test_id_409830_final_s2.npz": "cb63be7e4db5a1a2956cf2dced29e9a663cf70769928035bc07c026c85e85940",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/test_image_409830_final_s2.npz": "1d214096ba337649a5869569ea0813289d94c3f033107b79a88216b29d401013",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s2/test_text_409830_final_s2.npz": "e1b14ce0716bc01ba07eaeb98c16d0c835a58f22870f723ea9533f00b9ae9a64",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_id/proxyrca_final_s2/config-lock.json": "391217db2f5706916faae8334d07aa3ade5638092beb71ff4ac629477bda037a",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_id/proxyrca_final_s2/data/results_mean.json": "de1698edb7643157e84076159bb223dfd3f89ab43812ff550f98ceb847acf5ed",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_id/proxyrca_final_s2/pths/model.pth": "b32878e4cd5035fc9de20ced847dc49e65998c9774279fd9ccc672e2a46518ac",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_image/proxyrca_final_s2/config-lock.json": "aa34ac144206f1e81a84b192af0f4ec4847323e0e42cd2955a0d17b3d9f96a7f",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_image/proxyrca_final_s2/data/results_mean.json": "794fcca071f3391b4d9177892ea597aefc767c5285296a8a27c05aa744ac33c2",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_image/proxyrca_final_s2/pths/model.pth": "ec2c926d44a1461e8709aa44523624c0fcc7e56028ff36e7fc622c45803fefa3",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_text/proxyrca_final_s2/config-lock.json": "c92e7f719418840012edc1918318bb1133f4900e311636358a991adb8d624708",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_text/proxyrca_final_s2/data/results_mean.json": "032797cc1041b299ba795d834ecf4da05644d3f3b3aad414acb327357e7425b0",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_text/proxyrca_final_s2/pths/model.pth": "bf58988114aa804c553e5fc587d29c41911a03089ac431e57ea309c4d173945e",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/results_final_s3/beauty_late_fusion_results_409830_final_s3.json": "0233b44eae748cc70ddc834a1e2a7213d9e1a88b02fc9a40d59ae87547948f8e",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/results_final_s3/equal3_results.json": "403e0e8e2c6e35f1f8a49cececa08bc505efbbcbcc17b13c68d723bd37b2f8f8",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s3/valid_id_409830_final_s3.npz": "73701596de496d5b0a0de9840d311a4b11e3eeaf9fb62e1cec20acb840b4d3a8",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s3/valid_image_409830_final_s3.npz": "f37a6a20e69263d6be547b7373a9f18feaa936cea8f1376fbd1202cdc80e1441",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s3/valid_text_409830_final_s3.npz": "82a2291258610a76f10bc5d44ffaf19eb6e9ff96bb7f528370cd06457cd16600",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s3/test_id_409830_final_s3.npz": "5f7f9d3afbb1a7b2dda17898d1b923360f0c6299b2fd94f88ed0b2e6d3ffc9e3",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s3/test_image_409830_final_s3.npz": "ef457c82a4d5582686c648da6c3d4a72824117fdd2fab1fb1ee49de5e16cca03",
+    "/home/mathew/SRP/ProxyRCA1/late_fusion/scores_final_s3/test_text_409830_final_s3.npz": "748c25de33f9af72dbe0c69fde88259fad763ea8afad47cbbc2273ec1e11a2d1",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_id/proxyrca_final_s3/config-lock.json": "2db7c7c3a70afc34fd727955cb492193002550ec08b76fed7b45008de6584d9b",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_id/proxyrca_final_s3/data/results_mean.json": "812a0ddc98b59829335f51d3b5a7f6a73fe5f78926924f5cf96c01ed80690329",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_id/proxyrca_final_s3/pths/model.pth": "2e7ad99e8569a5650ebfa33061d43ed11d336e9fd4a739fa0c77c0fcdf1d9c6a",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_image/proxyrca_final_s3/config-lock.json": "4b44ec600f9c415c2cca137845b96ece266414ff0133abefb827f9d398857ad9",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_image/proxyrca_final_s3/data/results_mean.json": "cd782cf8a0a82ba40d8df1a052a5aa3106894b0b25ee864d356032bb71c5b951",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_image/proxyrca_final_s3/pths/model.pth": "a073908812f3d011bfba4cd9e4d351ed50570925914ca3fa68e08d6482e763d4",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_text/proxyrca_final_s3/config-lock.json": "3511e216887022e1209419a9fdca5663cf923cb7a71d8eaa102ff3167da52ab7",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_text/proxyrca_final_s3/data/results_mean.json": "f93c1564b2a1116825ab368c1570b4a4a4b74b9bfba016295d4e181a658504cb",
+    "/home/mathew/SRP/ProxyRCA1/runs/beauty1_text/proxyrca_final_s3/pths/model.pth": "1cb15a073fdd008835bcdb415dca9d8a710f2163006f6c64d5198e2ee6207b7e"
+  }
+}

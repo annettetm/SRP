@@ -1,0 +1,140 @@
+{
+  "run_id": "410233_final_s3",
+  "project_root": "/home/mathew/SRP/ProxyRCAmicro",
+  "selection_rule": "maximize validation NDCG@10",
+  "normalization": "raw",
+  "weights": {
+    "id": 0.01,
+    "image": 0.53,
+    "text": 0.46
+  },
+  "validation_metrics": {
+    "Recall@10": 0.44966,
+    "NDCG@10": 0.294766327830255
+  },
+  "individual_test_metrics": {
+    "id": {
+      "Recall@1": 0.00619,
+      "NDCG@1": 0.00619,
+      "Recall@5": 0.02388,
+      "NDCG@5": 0.015010666736603659,
+      "Recall@10": 0.04073,
+      "NDCG@10": 0.020420878059304634,
+      "Recall@20": 0.06334,
+      "NDCG@20": 0.026103095483873764,
+      "Recall@50": 0.10649,
+      "NDCG@50": 0.03463968913454832,
+      "Recall@100": 0.14928,
+      "NDCG@100": 0.041560619867293674
+    },
+    "image": {
+      "Recall@1": 0.0195,
+      "NDCG@1": 0.0195,
+      "Recall@5": 0.0635,
+      "NDCG@5": 0.04169926500915263,
+      "Recall@10": 0.09893,
+      "NDCG@10": 0.05308935210436971,
+      "Recall@20": 0.14436,
+      "NDCG@20": 0.06453418020178214,
+      "Recall@50": 0.22106,
+      "NDCG@50": 0.0797035371080643,
+      "Recall@100": 0.29458,
+      "NDCG@100": 0.09160473607204891
+    },
+    "text": {
+      "Recall@1": 0.01925,
+      "NDCG@1": 0.01925,
+      "Recall@5": 0.06144,
+      "NDCG@5": 0.040624334534838304,
+      "Recall@10": 0.09464,
+      "NDCG@10": 0.05126352392040527,
+      "Recall@20": 0.13722,
+      "NDCG@20": 0.06202056859508507,
+      "Recall@50": 0.20668,
+      "NDCG@50": 0.07575127884535669,
+      "Recall@100": 0.27292,
+      "NDCG@100": 0.0864631040421003
+    }
+  },
+  "late_fusion_test_metrics": {
+    "Recall@1": 0.02466,
+    "NDCG@1": 0.02466,
+    "Recall@5": 0.07701,
+    "NDCG@5": 0.05098481611842036,
+    "Recall@10": 0.11589,
+    "NDCG@10": 0.06348372921456044,
+    "Recall@20": 0.16477,
+    "NDCG@20": 0.075819728305422,
+    "Recall@50": 0.24587,
+    "NDCG@50": 0.09185112072447096,
+    "Recall@100": 0.32229,
+    "NDCG@100": 0.10422505016014146
+  },
+  "baseline_checks": {
+    "id": {
+      "reference": {
+        "Recall@1": 0.00619,
+        "NDCG@1": 0.00619,
+        "Recall@5": 0.02388,
+        "NDCG@5": 0.015010666985809802,
+        "Recall@10": 0.04073,
+        "NDCG@10": 0.020420878431499003,
+        "Recall@20": 0.06334,
+        "NDCG@20": 0.026103095805197953,
+        "Recall@50": 0.10649,
+        "NDCG@50": 0.034639689425230026,
+        "Recall@100": 0.14928,
+        "NDCG@100": 0.0415606201402843
+      },
+      "largest_absolute_difference": 3.7219436907487413e-10,
+      "passed": true,
+      "reference_stale": false,
+      "status": "reproduced"
+    },
+    "image": {
+      "reference": {
+        "Recall@1": 0.0195,
+        "NDCG@1": 0.0195,
+        "Recall@5": 0.0635,
+        "NDCG@5": 0.04169926563113928,
+        "Recall@10": 0.09893,
+        "NDCG@10": 0.05308935297578573,
+        "Recall@20": 0.14436,
+        "NDCG@20": 0.06453418096289039,
+        "Recall@50": 0.22106,
+        "NDCG@50": 0.07970353781282902,
+        "Recall@100": 0.29458,
+        "NDCG@100": 0.09160473675727844
+      },
+      "largest_absolute_difference": 8.714160226741541e-10,
+      "passed": true,
+      "reference_stale": false,
+      "status": "reproduced"
+    },
+    "text": {
+      "reference": {
+        "Recall@1": 0.01925,
+        "NDCG@1": 0.01925,
+        "Recall@5": 0.06144,
+        "NDCG@5": 0.04062433513581753,
+        "Recall@10": 0.09464,
+        "NDCG@10": 0.05126352474719286,
+        "Recall@20": 0.13722,
+        "NDCG@20": 0.06202056933239102,
+        "Recall@50": 0.20668,
+        "NDCG@50": 0.07575127953097224,
+        "Recall@100": 0.27292,
+        "NDCG@100": 0.08646310470178724
+      },
+      "largest_absolute_difference": 8.267875897804977e-10,
+      "passed": true,
+      "reference_stale": false,
+      "status": "reproduced"
+    }
+  },
+  "score_files": [
+    "/home/mathew/SRP/ProxyRCAmicro/late_fusion/scores_final_s3/valid_id_410233_final_s3.npz",
+    "/home/mathew/SRP/ProxyRCAmicro/late_fusion/scores_final_s3/valid_image_410233_final_s3.npz",
+    "/home/mathew/SRP/ProxyRCAmicro/late_fusion/scores_final_s3/valid_text_410233_final_s3.npz"
+  ]
+}
